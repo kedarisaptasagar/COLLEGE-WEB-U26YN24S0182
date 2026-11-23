@@ -1,38 +1,45 @@
-import React from "react";
+import React,{useState} from "react";
+import Allstd from "./Allstd";
+export default function Contact(){
+    const [id,setId]=useState("")
+    const [name,setName]=useState("")
 
- export default function Contact(){
-
-    const submit=async(e)=>{
-        e.preventDefault();
-        const response=await fetch("http://localhost:3000/contacts",{
-            method:"POST",
-           headers:{
-            "Content-Type":"application/json"
-           },
-           body:JSON.stringify({
-            name:document.getElementById("name").value,
-            email:document.getElementById("email").value,
-            mobile:document.getElementById("mobile").value
-
-           })
-        });
-        const result=await response.text
-        alert(` Your data submitted successfully`)
-        
-    };
+    const saveData=async(e)=>{
+        e.preventDefault()
+        try{
+            const responce=await fetch("http://localhost:3000/std",{
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({
+                    id:id,
+                    name:name
+                })
+            });
+            const data=await responce.json()
+            alert("Data Saved")
+        }
+        catch(error){
+             alert("Data Not Saved")
+        }
+    }
     return(
         <div>
-        <div style={{padding:10,marginLeft:400,}}>
-        <h1>This is Contact Page</h1>
-        <form onSubmit={submit}>
-            <input type="text"  id="name"  placeholder="Enter name"/><br/><br/>
-            <input type="email"  id="email"  placeholder="Enter Email"/><br/><br/>
-            <input type="number"  id="mobile"  placeholder="Enter Mobile No"/><br/><br/>
-            <button type="submit">Submit</button>
+            <h2>Student Information</h2>
+            <form onSubmit={saveData}>
+                <input type="number" placeholder="Enter Id" value={id}
+                onChange={(e)=>setId(e.target.value)}/>
+                <br/>
+                <input type="text" placeholder="Enter Name" value={name}
+                onChange={(e)=>setName(e.target.value)}/><br/>
 
-        </form>
-        </div>
+                <button type="submit">Save</button>
+
+
+            </form>
+            <Allstd/>
+
         </div>
     )
- }
-
+}
