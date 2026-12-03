@@ -1,3 +1,14 @@
+function auth(req,resp,next){
+    let token=req.headers["authorization"]
+    if(token && token.includes("admin1234")){
+        next()
+    }
+     else{
+        resp.status(401).json("Invalid Token")
+    }
+   
+}
+
 
 
 const express = require("express")
@@ -18,13 +29,13 @@ const client=new Client({
 })
 client.connect();
 
-
-app.get("/std",async(req,resp)=>{
+//get allstudents
+app.get("/std",auth,async(req,resp)=>{
     const data=await client.query("select *from student");
 
     resp.json(data.rows)
 })
-
+//insert students
 app.post("/std",async(req,resp)=>{
     const{id,name}=req.body;
     await client.query("insert into student values($1,$2)",[id,name])
@@ -32,6 +43,19 @@ app.post("/std",async(req,resp)=>{
     
 })
 
+//find particular student
+app.get("/std/:id",async(req,resp)=>{
+  try{
+    const id=req.params.id;
+    const data=await client.query("select *from student where id=$1",[id])
+    resp.json(data.rows)
+}
+catch(error){
+   resp.status(404).json("Invalid Id")
+}
+})
+
+//delete student
 app.delete("/std/:id",async(req,resp)=>{
     const id=req.params.id;
 try{

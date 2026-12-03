@@ -1,5 +1,5 @@
 import React,{useState} from "react";
-import Allstd from "./Allstd";
+
 export default function Contact(){
     const [id,setId]=useState("")
     const [name,setName]=useState("")
@@ -38,7 +38,7 @@ export default function Contact(){
 
 
             </form>
-            <Allstd/>
+           
 
         </div>
     )
